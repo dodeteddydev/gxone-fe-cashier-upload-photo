@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Upload Photos - Cashier Management</title>
+    <link rel="icon" type="image/png" sizes="100x100" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <div class="head-icon">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+        </div>
+        <h1>Upload Photos</h1>
+        <p class="muted small">
+          Take photos or choose files and send them to your computer
+        </p>
+        <span id="pill" class="pill"
+          ><i id="dot" class="dot"></i
+          ><span id="pillText">Connecting to computer…</span></span
+        >
+      </header>
+
+      <section id="connecting" class="center muted hidden">
+        <div class="spinner big"></div>
+        <p>Opening a secure connection…</p>
+      </section>
+
+      <section id="ended" class="center hidden">
+        <div class="ended-icon">!</div>
+        <p id="endedTitle" class="bold">Session not found or expired</p>
+        <p class="muted small">
+          Please scan the QR code on your computer again.
+        </p>
+        <button id="retry" class="btn btn-outline" type="button">
+          Try again
+        </button>
+      </section>
+
+      <section id="app" class="hidden">
+        <div id="drop" class="drop">
+          <input
+            id="inCamera"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            hidden
+          />
+          <input id="inFiles" type="file" accept="image/*" multiple hidden />
+          <p id="dropTitle" class="bold">Add files to send</p>
+          <p class="muted small">
+            Take a photo or choose images. You can drag and drop on a computer.
+          </p>
+          <div class="row">
+            <button id="btnCamera" class="btn btn-primary" type="button">
+              Take photo
+            </button>
+            <button id="btnFiles" class="btn btn-outline" type="button">
+              Choose files
+            </button>
+          </div>
+        </div>
+
+        <label class="switch">
+          <input id="auto" type="checkbox" />
+          <span>Send automatically after adding a file</span>
+        </label>
+
+        <div id="alert" class="alert hidden"></div>
+
+        <div id="summary" class="summary hidden">
+          <span id="sumLeft"></span><span id="sumRight"></span>
+        </div>
+        <div id="bar" class="progress hidden"><div id="barFill"></div></div>
+        <div id="grid" class="grid"></div>
+      </section>
+    </main>
+
+    <div id="sendbar" class="sendbar hidden">
+      <div class="sendbar-in">
+        <p id="doneMsg" class="done hidden"></p>
+        <button id="send" class="btn btn-primary block" type="button" disabled>
+          Add a file to send
+        </button>
+      </div>
+    </div>
+
+    <div id="preview" class="preview hidden">
+      <img id="previewImg" alt="Preview" />
+      <button
+        id="previewClose"
+        class="preview-close"
+        type="button"
+        aria-label="Close preview"
+      >
+        &times;
+      </button>
+    </div>
+
+    <script src="vendor/peerjs.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
